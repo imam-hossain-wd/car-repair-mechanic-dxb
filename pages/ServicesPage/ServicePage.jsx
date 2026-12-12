@@ -28,7 +28,7 @@ export default function ServicesPage() {
               <ServiceCard key={service?.id} service={service} featured={true} />
             ))} */}
 
-            {services?.slice(0, 8)?.map((service, index) => (
+            {services?.map((service, index) => (
               <ServiceCard
                 key={service.slug}
                 name={service.name}

@@ -18,7 +18,7 @@ export const bmwWindowRepairService = {
     slug: "bmw-window-repair-dubai",
 
     service_image: serviceImages?.spareParts,
-    service_banner: ServiceBanner?.bmwwindowrepair,
+    service_banner: ServiceBanner?.bmwwindowrepair, 
 
     intro: {
         heading: "Mobile BMW Window Repair in Dubai",

@@ -47,9 +47,9 @@ import jumpstart from "../assets/service-banner/car-battery-jump-start.jpg"
 import computerDiagnostic from "../assets/service-banner/car-computer-diagnostic.jpg"
 import detailing from "../assets/service-banner/car-detailing-service.png"
 import gasRefill from "../assets/service-banner/car-gas-refill.jpg"
-import raditor from "../assets/service-banner/car-raditor-repair.jpg"
-import mechanic from "../assets/service-banner/car-mechanic-service.jpg"
-import oilChange from "../assets/service-banner/oil-change-service.jpg"
+import raditor from "../assets/service-banner/car-raditor-repair.jpeg"
+import mechanic from "../assets/service-banner/car-repair-mechanic.jpeg"
+import oilChange from "../assets/service-banner/mobile-oil-change-.jpeg"
 import emergancyRepair from "../assets/service-banner/emergancy-car-repair-service.jpg"
 import windowMotor from "../assets/service-banner/car-window-motor.webp"
 import carStarterMotor from "../assets/service-banner/starter-motor.jpg"
@@ -58,8 +58,18 @@ import altarnator from "../assets/service-banner/altarnator.jpg"
 import breakPad from "../assets/service-banner/breakpad-repair.jpg"
 import transmission from "../assets/service-banner/transmission.jpg"
 import carService from "../assets/service-banner/car-service.jpg"
-import carrepair from "../assets/service-banner/ac-repair.png"
+import carrepair from "../assets/service-banner/car-repair.jpg"
 import bmwwindowrepair from "../assets/service-banner/bmw-window.jpeg"
+import nisanaltima from "../assets/service-banner/nisan-altima-computer.jpeg"
+
+import minycoperBreakpad from "../assets/service-banner/break-pad-minycoper.jpeg"
+
+
+import onsitecarrepair from "../assets/service-banner/onsitecar-repair.jpeg"
+
+import batterychange from "../assets/service-banner/car-battery-change.jpg"
+
+// break-pad-minycoper.jpeg
 
 import serviceHero from "../assets/hero/car-repair.jpg"
 
@@ -87,8 +97,12 @@ export const socialIcons = {
 export const ServiceBanner = {
     acRepair,
     bmwwindowrepair,
+    minycoperBreakpad,
+    nisanaltima,
     batteryReplacement,
+    batterychange,
     breakpad,
+    onsitecarrepair,
     jumpstart,
     computerDiagnostic,
     detailing,

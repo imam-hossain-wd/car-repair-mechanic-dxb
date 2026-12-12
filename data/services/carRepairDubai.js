@@ -20,7 +20,7 @@ export const carRepairDubai = {
   slug: "car-repair-dubai",
 
   service_image: serviceImages?.carRepair,
-  service_banner: ServiceBanner.acRepair,
+  service_banner: ServiceBanner.carrepair,
 
   intro: {
     heading: "Professional Car Repair Service in Dubai",
