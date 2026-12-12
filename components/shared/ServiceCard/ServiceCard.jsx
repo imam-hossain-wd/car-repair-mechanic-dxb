@@ -2,158 +2,152 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { CheckCircle, Sparkles, Zap, Star, Eye, Phone, ArrowRight } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { SiteConfig } from "@/config/siteConfig";
+import { cn } from "@/lib/utils";
+import { ArrowUpRight, ArrowRight, Check } from "lucide-react";
 
-export const ServiceCard = ({ service, featured = false }) => {
+export function ServiceCard({
+  // New style: pass full service object
+  service,
+  // Legacy style: pass individual props
+  name: nameProp,
+  slug: slugProp,
+  features: featuresProp,
+  image: imageProp,
+  intro: introProp,
+  className,
+  index = 0,
+  featured = false,
+}) {
+  // ============================================
+  // NORMALIZE PROPS — works with both patterns
+  // ============================================
+  const name = nameProp ?? service?.name ?? "";
+  const slug = slugProp ?? service?.slug ?? "";
+  const features = featuresProp ?? service?.features ?? [];
+  const intro = introProp ?? service?.intro ?? null;
+  // Support BOTH `image` and `service_image` field names
+  const image =
+    imageProp ??
+    service?.service_image ??
+    service?.image ??
+    null;
+
+  const displayFeatures = features.slice(0, 3);
+
+  // Safe description extraction
+  const rawContent =
+    typeof intro === "string" ? intro : intro?.content ?? "";
+  const firstSentence = rawContent.split(".")[0]?.trim() ?? "";
+  const description = firstSentence
+    ? `${firstSentence.slice(0, 100)}${firstSentence.length > 100 ? "..." : ""}`
+    : "";
+
+  const formattedNumber = String(index + 1).padStart(2, "0");
 
   return (
-    <div className={`
-      group relative bg-white dark:bg-gray-900 rounded-2xl overflow-hidden
-      transition-all duration-500 hover:shadow-2xl hover:-translate-y-2
-      ${featured ? 'ring-2 ring-primary shadow-xl shadow-primary/20' : 'border border-gray-100 dark:border-gray-800 shadow-lg'}
-    `}>
-
-      {/* Premium Gradient Overlay */}
-      <div className="absolute inset-0 bg-linear-to-br from-primary/5 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-
-      {/* Top Border Glow */}
-      <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-primary/0 via-primary to-primary/0 transition-all duration-500 ${featured ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'}`}></div>
-
-      {/* Badges Container */}
-      <div className="absolute top-4 left-4 right-4 z-20 flex justify-between items-start">
-        <div className="flex flex-wrap gap-1.5">
-          {/* Emergency Badge */}
-          {service.emergency && (
-            <div className="flex items-center gap-1 bg-red-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg">
-              <Zap className="h-2.5 w-2.5" />
-              24/7 Emergency
-            </div>
-          )}
-
-          {/* Premium Badge */}
-          {service.premium && (
-            <div className="flex items-center gap-1 bg-gradient-to-r from-amber-400 to-amber-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg">
-              <Sparkles className="h-2.5 w-2.5" />
-              Premium
-            </div>
-          )}
-        </div>
-
-        <div className="flex flex-wrap gap-1.5">
-          {/* Featured Badge */}
-          {featured && (
-            <div className="flex items-center gap-1 bg-primary text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg">
-              <Star className="h-2.5 w-2.5 fill-white" />
-              Popular
-            </div>
-          )}
-
-          {/* Popular Badge */}
-          {service.popular && !featured && (
-            <div className="flex items-center gap-1 bg-orange-500 text-white text-[10px] font-bold px-2.5 py-1 rounded-full shadow-lg">
-              🔥 Popular
-            </div>
-          )}
-        </div>
-      </div>
-
-      {/* Banner Image with Logo Overlay */}
-      <div className="relative w-full h-[150px] bg-gradient-to-br from-primary/20 to-primary/5 overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-grid-pattern opacity-10"></div>
-
-        {/* Banner Image */}
-        {service?.service_banner && 
+    <article
+      className={cn(
+        "group relative flex flex-col overflow-hidden  border border-border bg-card",
+        "transition-all duration-500 ease-out",
+        "hover:-translate-y-1.5 hover:border-primary/50",
+        "hover:shadow-[0_20px_50px_-15px] hover:shadow-primary/20",
+        className,
+      )}
+    >
+      {/* ============================================
+          IMAGE SECTION
+      ============================================ */}
+      <div className="relative aspect-16/11 w-full overflow-hidden bg-muted">
+        {image ? (
           <Image
-            src={service.service_banner}
-            alt={service.name || "Service Banner"}
+            src={image}
+            alt={`${name} in Dubai`}
             fill
-            className="object-cover h-40 w-full"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
           />
-     }
-
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/30 to-transparent"></div>
-
-        {/* Logo Overlay - Centered on Image */}
-        <div className="absolute bottom-3 left-3">
-          <div className="relative inline-flex p-2 bg-white/80 backdrop-blur-sm rounded-lg shadow-xl border border-white">
-            <Image
-              src={service?.service_image || service?.service_banner}
-              alt={service.name || "Service Logo"}
-              width={48}
-              height={48}
-              className="h-10 w-10 object-contain"
-            />
-          </div>
-        </div>
-      </div>
-
-      {/* Content Area */}
-      <div className="p-4 md:p-5 relative z-10">
-        {/* Title */}
-        <div className="mb-3">
-          <h3 className="text-lg md:text-xl font-bold text-gray-900 dark:text-white group-hover:text-primary transition-colors duration-300 line-clamp-2">
-            {service?.name || service?.title || "Service"}
-          </h3>
-        </div>
-
-        {/* Features / What's Included */}
-        <div className="mb-3">
-          <div className="space-y-1.5">
-            {service?.features?.slice(0, 4).map((item, index) => (
-              <div key={index} className="flex items-start gap-2 text-xs text-gray-600 dark:text-gray-400">
-                <CheckCircle className="h-3.5 w-3.5 text-primary shrink-0 mt-0.5" />
-                <span className="line-clamp-1">{item}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex items-center gap-2 mt-3 pt-3 border-t border-gray-100 dark:border-gray-800">
-          <Link
-            href={`/services/${service?.slug}`}
-            className="flex-1"
-          >
-            <Button
-              variant="outline"
-              className="w-full rounded-xl border-primary/20 text-primary hover:bg-primary hover:text-white transition-all group/btn"
-            >
-              <Eye className="h-4 w-4 mr-1.5" />
-              <span>View Details</span>
-            </Button>
-          </Link>
-
-          <Link
-            href={SiteConfig?.numberCallLink}
-            className="flex-1"
-          >
-            <Button
-              className="w-full rounded-xl bg-primary hover:bg-primary/90 text-white transition-all"
-            >
-              <Phone className="h-4 w-4 mr-1.5" />
-              <span>Call Now</span>
-            </Button>
-          </Link>
-        </div>
-
-        {/* Optional: Pricing hint */}
-        {service?.price && (
-          <div className="mt-2 text-center">
-            <span className="text-xs text-gray-500">Starting from</span>
-            <span className="text-sm font-bold text-primary ml-1">{service.price}</span>
-          </div>
+        ) : (
+          <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-primary/5 to-background" />
         )}
+
+        {/* Multi-layer gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
+
+        {/* Top-left: Number badge */}
+        <div className="absolute left-4 top-4 flex items-center gap-2">
+          <span className="flex size-8 items-center justify-center rounded-lg border border-white/20 bg-white/10 text-[11px] font-black text-white backdrop-blur-md">
+            {formattedNumber}
+          </span>
+        </div>
+
+        {/* Top-right: Featured / Same Day badge */}
+        <div className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-white/20 bg-black/50 px-2.5 py-1 backdrop-blur-md">
+          <span className="relative flex size-1.5">
+            <span className="absolute inline-flex size-full animate-ping rounded-full bg-primary/70" />
+            <span className="relative inline-flex size-1.5 rounded-full bg-primary" />
+          </span>
+          <span className="text-[10px] font-bold uppercase tracking-wider text-white">
+            {featured ? "Featured" : "Same Day"}
+          </span>
+        </div>
+
+        {/* Bottom: Title + description preview */}
+        <div className="absolute inset-x-0 bottom-0 p-5">
+          <h3 className="text-lg font-bold leading-tight tracking-tight text-white drop-shadow-lg sm:text-xl">
+            {name}
+          </h3>
+          {description && (
+            <p className="mt-1 line-clamp-1 text-[11px] font-medium text-white/70">
+              {description}
+            </p>
+          )}
+        </div>
       </div>
 
-      <style jsx>{`
-        .bg-grid-pattern {
-          background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%239C92AC' fill-opacity='0.1' fill-rule='evenodd'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
-        }
-      `}</style>
-    </div>
+      {/* ============================================
+          CONTENT SECTION
+      ============================================ */}
+      <div className="relative flex flex-1 flex-col p-5">
+        {displayFeatures.length > 0 && (
+          <ul className="space-y-2.5">
+            {displayFeatures.map((feature, i) => (
+              <li
+                key={i}
+                className="flex items-start gap-2.5 text-xs text-muted-foreground transition-colors group-hover:text-foreground/80"
+              >
+                <span className="mt-0.5 flex size-4 shrink-0 items-center justify-center rounded-full bg-primary/10 transition-colors group-hover:bg-primary/20">
+                  <Check className="size-2.5 text-primary" />
+                </span>
+                <span className="line-clamp-1 font-medium">{feature}</span>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        <div className="flex-1 py-4" />
+
+        {/* CTA ROW */}
+        <div className="relative flex items-center justify-between border-t border-border pt-4">
+          <Link
+            href={`/services/${slug}`}
+            className="group/link inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-primary transition-colors hover:text-primary/80"
+          >
+            Learn More
+            <ArrowRight className="size-3.5 transition-transform duration-300 group-hover/link:translate-x-0.5" />
+          </Link>
+
+          <Link
+            href={`/services/${slug}`}
+            aria-label={`View ${name}`}
+            className="relative flex size-9 items-center justify-center overflow-hidden rounded-full bg-primary text-primary-foreground transition-all duration-300 hover:scale-110 hover:shadow-lg hover:shadow-primary/40"
+          >
+            <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+          </Link>
+        </div>
+      </div>
+
+      {/* Bottom accent line */}
+      <span className="absolute inset-x-0 bottom-0 h-px scale-x-0 bg-gradient-to-r from-transparent via-primary to-transparent transition-transform duration-500 group-hover:scale-x-100" />
+    </article>
   );
-};
+}
