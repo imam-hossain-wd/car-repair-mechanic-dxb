@@ -59,6 +59,7 @@ import breakPad from "../assets/service-banner/breakpad-repair.jpg"
 import transmission from "../assets/service-banner/transmission.jpg"
 import carService from "../assets/service-banner/car-service.jpg"
 import carrepair from "../assets/service-banner/ac-repair.png"
+import bmwwindowrepair from "../assets/service-banner/bmw-window.jpeg"
 
 import serviceHero from "../assets/hero/car-repair.jpg"
 
@@ -85,6 +86,7 @@ export const socialIcons = {
 
 export const ServiceBanner = {
     acRepair,
+    bmwwindowrepair,
     batteryReplacement,
     breakpad,
     jumpstart,

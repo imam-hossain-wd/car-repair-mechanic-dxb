@@ -3,6 +3,7 @@ import { acGasRefillService } from "./acGasRefillService";
 import { acRepair } from "./acRepair";
 import { alternatorRepair } from "./alternatorRepair";
 import { batteryReplacementService } from "./batteryReplacementService";
+import { bmwWindowRepairService } from "./bmwWindowRepairService";
 import { brakepadRepairService } from "./brakepadRepairService";
 import { carDetailingService } from "./carDetailingService";
 import { carRaditorRepair } from "./carRaditorRepair";
@@ -20,6 +21,7 @@ import { windowMotorRepair } from "./windowMotorRepair";
 
 export const services = [
     batteryReplacementService,
+    bmwWindowRepairService,
     jumpStartService,
     computerDiagnosticService,
     alternatorRepair,
