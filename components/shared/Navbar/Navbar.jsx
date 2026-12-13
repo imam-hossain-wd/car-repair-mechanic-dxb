@@ -75,7 +75,7 @@ export const Navbar = () => {
         `}
       >
 
-        <div className="bg-primary text-white">
+        <div className="hidden lg:flex bg-primary text-white">
           <div className="px-2">
             <div className="h-9 flex items-center justify-between text-[11px] font-medium">
 

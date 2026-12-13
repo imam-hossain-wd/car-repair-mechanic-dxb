@@ -64,6 +64,7 @@ import nisanaltima from "../assets/service-banner/nisan-altima-computer.jpeg"
 
 import minycoperBreakpad from "../assets/service-banner/break-pad-minycoper.jpeg"
 
+import garage from "../assets/service-banner/garage.jpeg"
 
 import onsitecarrepair from "../assets/service-banner/onsitecar-repair.jpeg"
 
@@ -100,6 +101,7 @@ export const ServiceBanner = {
     minycoperBreakpad,
     nisanaltima,
     batteryReplacement,
+    garage,
     batterychange,
     breakpad,
     onsitecarrepair,

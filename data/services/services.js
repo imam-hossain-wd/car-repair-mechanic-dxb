@@ -19,6 +19,7 @@ import { miniCooperBrakePadService } from "./miniCooperBrakePadService";
 import { mobileCarRepairService } from "./mobileCarRepairService";
 import { nissanAltimaComputerDiagnosticService } from "./nissanAltimaComputerDiagnosticService";
 import { oilChangeService } from "./oilChangeService";
+import { onsiteMobileGarageService } from "./onsiteMobileGarageService";
 import { starterMotorRepair } from "./starterMotorRepair";
 import { transmissionRepairService } from "./transmissionRepairService";
 import { windowMotorRepair } from "./windowMotorRepair";
@@ -30,6 +31,7 @@ export const services = [
     jumpStartService,
     carBatteryChangeInstallationService,
     nissanAltimaComputerDiagnosticService,
+    onsiteMobileGarageService,
     mobileCarRepairService,
     computerDiagnosticService,
     alternatorRepair,

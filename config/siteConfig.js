@@ -15,7 +15,6 @@ export const SiteConfig = {
   numberCallLink: "tel:+971551831901",
   whatsappCallLink: "https://wa.me/971551831901",
 
-  // অ্যাড্রেস এবং লোকেশন ডাটা ফিক্সড ও সিঙ্কড
   location: "Umm Hurair Rd, Oud Metha, Dubai, United Arab Emirates",
   streetAddress: "Umm Hurair Rd, Oud Metha",
   addressLocality: "Dubai",
@@ -36,21 +35,6 @@ export const SiteConfig = {
     latitude: "25.24398130",
     longitude: "55.31207400",
   },
-
-  // serviceAreas: [
-  //   { name: "Business Bay" },
-  //   { name: "Al Rigga" },
-  //   { name: "Dubai Land" },
-  //   { name: "Jumeirah" },
-  //   { name: "Al Mankhool" },
-  //   { name: "Trade Center" },
-  //   { name: "Dubai Silicon Oasis" },
-  //   { name: "Downtown Dubai" },
-  //   { name: "Za'abeel First" },
-  //   { name: "Za'abeel Second" },
-  //   { name: "Al Jaddaf" }
-  // ],
-
   operatingHours: [
     { day: "Saturday", hours: "24 Hours" },
     { day: "Sunday", hours: "24 Hours" },
