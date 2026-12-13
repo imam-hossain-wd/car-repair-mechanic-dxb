@@ -1,5 +1,5 @@
 import { AboutUs } from "@/components/view/AboutUs/AboutUs";
-import { BatteriesWeProvide } from "@/components/view/BatteriesWeProvide/BatteriesWeProvide";
+import BrandsWeService from "@/components/view/BatteriesWeProvide/BatteriesWeProvide";
 import { CarBrandsWeServe } from "@/components/view/CarBrandsWeServe/CarBrandsWeServe";
 import { ClientReviews } from "@/components/view/ClientReviews/ClientReviews";
 import { FAQ } from "@/components/view/FAQ/FAQ";
@@ -22,7 +22,8 @@ const HomePage = () => {
       <AboutUs />
       <WhyChooseUs />
       <CarBrandsWeServe />
-      <BatteriesWeProvide />
+      {/* <BatteriesWeProvide /> */}
+      <BrandsWeService />
       <WorkGallery />
       <FAQ />
       <ClientReviews />
