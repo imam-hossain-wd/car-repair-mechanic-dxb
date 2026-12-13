@@ -1,4 +1,3 @@
-// components/AboutUs.jsx
 "use client";
 
 import {
@@ -6,121 +5,246 @@ import {
   Users,
   Award,
   Clock,
-  CheckCircle,
-  Shield,
+  CheckCircle2,
   ThumbsUp,
   Target,
   Heart,
-  MapPin
+  MapPin,
+  ArrowUpRight,
+  ShieldCheck,
 } from "lucide-react";
 import { SiteConfig } from "@/config/siteConfig";
 
 export function AboutUs() {
   const {
-    brandName,
+    brandName = "Car Repair Mechanic Dubai",
     description,
-    location,
-    city,
-    country,
+    city = "Dubai",
+    country = "UAE",
     displayNumber,
-    coordinate,
-    operatingHours
+    operatingHours,
   } = SiteConfig;
 
-  // Core values data
-  const coreValues = [
-    { icon: Target, title: "Our Mission", text: "Deliver premium mobile car repair services with transparency, expertise, and 24/7 reliability across Dubai." },
-    { icon: Heart, title: "Our Vision", text: "To be Dubai's most trusted on-demand car repair network, setting new standards in automotive convenience." },
-    { icon: Users, title: "Our Promise", text: "Certified mechanics, genuine parts, transparent pricing, and service warranty on all repairs." }
+  // Safely format operatingHours (string | object | array)
+  const formatOperatingHours = (value) => {
+    if (!value) return "";
+    if (typeof value === "string") return value;
+    if (typeof value === "object" && !Array.isArray(value)) {
+      if (value.day && value.hours) return `${value.day}: ${value.hours}`;
+      return value.hours ?? value.day ?? "";
+    }
+    if (Array.isArray(value)) {
+      return value
+        .map((item) =>
+          typeof item === "string"
+            ? item
+            : item?.day && item?.hours
+              ? `${item.day}: ${item.hours}`
+              : item?.hours ?? item?.day ?? ""
+        )
+        .filter(Boolean)
+        .join(" · ");
+    }
+    return "";
+  };
+
+  // ============================================
+  // COMPACT DATA
+  // ============================================
+  const stats = [
+    { value: "13+", label: "Years", icon: Award },
+    { value: "5K+", label: "Cars Fixed", icon: Wrench },
+    { value: "24/7", label: "Support", icon: Clock },
+    { value: "100%", label: "Satisfaction", icon: ThumbsUp },
   ];
 
-  // Key stats
-  const keyStats = [
-    { value: "13+", label: "Years of Excellence", icon: Award },
-    { value: "5000+", label: "Vehicles Repaired", icon: Wrench },
-    { value: "24/7", label: "Emergency Support", icon: Clock },
-    { value: "100%", label: "Customer Satisfaction", icon: ThumbsUp }
+  const values = [
+    {
+      icon: Target,
+      title: "Our Mission",
+      text: "Premium mobile repairs with 24/7 reliability across Dubai.",
+    },
+    {
+      icon: Heart,
+      title: "Our Vision",
+      text: "Dubai's most trusted on-demand repair network.",
+    },
+    {
+      icon: Users,
+      title: "Our Promise",
+      text: "Certified mechanics, genuine parts, full warranty.",
+    },
   ];
 
-  // Service highlights
-  const serviceHighlights = [
-    "Mobile service at your doorstep",
-    "Certified & experienced mechanics",
-    "Genuine parts with warranty",
-    "Transparent pricing structure",
+  const highlights = [
+    "Doorstep service",
+    "Certified mechanics",
+    "Genuine parts + warranty",
+    "Transparent pricing",
     "24/7 emergency response",
-    "Free vehicle inspection"
+    "Free inspection",
   ];
+
+  const trustedBrands = ["Bosch", "TRW", "ATE", "Snap-on", "Mobil 1"];
 
   return (
-    <section className="py-5 bg-white dark:bg-gray-900">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header */}
-        <div className="max-w-3xl mx-auto text-center mb-8">
+    <section className="relative overflow-hidden bg-background py-6">
+      {/* Ambient glow */}
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
+        aria-hidden="true"
+      >
+        <div className="absolute left-1/2 top-0 h-72 w-[700px] -translate-x-1/2 rounded-full bg-primary/5 blur-[100px]" />
+      </div>
 
-          <h1 className="text-2xl md:text-3xl lg:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Dubai&apos;s Most Trusted
-            <span className="text-primary"> Mobile Mechanics</span>
-          </h1>
-          <p className="text-gray-600 dark:text-gray-300 text-sm md:text-lg leading-relaxed">
-            {description}
-          </p>
-        </div>
-
-        {/* Main Content Grid */}
-        <div className="grid lg:grid-cols-2 gap-6 items-start">
-
-          {/* Left Column - Main Content */}
-          <div className="space-y-4">
-
-            {/* Main Description */}
-            <div className="space-y-2">
-              <h2 className="text-2xl font-bold text-gray-900 dark:text-white">
-                Why <span className="text-primary">{brandName} ?</span>
-              </h2>
-              <div className="space-y-2 text-gray-600 text-sm md:text-lg
-              leading-relaxed">
-                <p>Founded to revolutionize car care in Dubai, we bring certified mechanic expertise directly to your home, office, or roadside. Combining 10+ years of experience with state-of-the-art diagnostic tools, we&lsquo;ve successfully serviced 5,000+ vehicles across the UAE. Operating 24/7, expert help is always just a phone call away.</p>
-              </div>
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ==========================================
+            HEADER + STATS — merged into one compact block
+        ========================================== */}
+        <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
+          {/* Header (left) */}
+          <div>
+            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+              <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+              <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
+                About {brandName}
+              </span>
             </div>
 
-            {/* Service Highlights Grid */}
-            <div>
-              <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-4">
-                What Sets Us Apart
-              </h3>
-              <div className="grid grid-cols-2 gap-3">
-                {serviceHighlights.map((highlight, index) => (
-                  <div key={index} className="flex items-center gap-2">
-                    <CheckCircle className="h-4 w-4 text-primary shrink-0" />
-                    <span className="text-sm text-gray-700 dark:text-gray-300">{highlight}</span>
+            <h2 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[42px]">
+              Dubai&apos;s Most Trusted{" "}
+              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-md text-transparent">
+                Mobile Mechanics
+              </span>
+            </h2>
+
+            <p className="mt-4 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
+              {description}
+            </p>
+          </div>
+
+          {/* Stats (right) — inline, compact */}
+          <div className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-border bg-border sm:grid-cols-4 lg:grid-cols-2">
+            {stats.map((stat) => {
+              const Icon = stat.icon;
+              return (
+                <div
+                  key={stat.label}
+                  className="group relative bg-card px-3 py-3.5 transition-colors hover:bg-primary/[0.04]"
+                >
+                  <div className="flex items-center gap-2">
+                    <Icon className="h-3.5 w-3.5 text-primary" strokeWidth={2.5} />
+                    <span className="font-heading text-lg font-bold tracking-tight text-foreground">
+                      {stat.value}
+                    </span>
                   </div>
-                ))}
+                  <div className="mt-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+                    {stat.label}
+                  </div>
+                  <div className="absolute inset-x-3 bottom-0 h-px scale-x-0 bg-primary transition-transform duration-500 group-hover:scale-x-100" />
+                </div>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* ==========================================
+            MAIN CONTENT — tighter 2-column grid
+        ========================================== */}
+        <div className="mt-8 grid items-start gap-8 lg:mt-14 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+          {/* LEFT: Story + checklist */}
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-heading text-xl font-bold tracking-tight text-foreground sm:text-2xl">
+                Why <span className="text-primary">{brandName}</span>?
+              </h3>
+              <p className="mt-3 text-md lg:text-lg leading-relaxed text-gray/700">
+                Founded to revolutionize car care in Dubai — we bring certified
+                mechanic expertise to your home, office, or roadside. With{" "}
+                <span className="font-semibold text-foreground">
+                  10+ years
+                </span>{" "}
+                of experience and{" "}
+                <span className="font-semibold text-foreground">
+                  5,000+ vehicles
+                </span>{" "}
+                serviced across the UAE, we&apos;re available{" "}
+                <span className="font-semibold text-foreground">24/7</span> —
+                wherever you are.
+              </p>
+            </div>
+
+            {/* Compact 2-column checklist */}
+            <div>
+              <div className="mb-3 flex items-center gap-2">
+                <span className="h-px w-6 bg-primary" />
+                <h4 className="text-md font-bold uppercase tracking-[0.18em]">
+                  What Sets Us Apart
+                </h4>
               </div>
+              <ul className="grid grid-cols-1 gap-x-4 gap-y-2 sm:grid-cols-2">
+                {highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="group flex items-center gap-2 text-sm md:text-md text-foreground"
+                  >
+                    <CheckCircle2 className="h-3.5 w-3.5 shrink-0 text-primary" />
+                    <span className="font-medium text-sm md:text-md">{item}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
 
-          {/* Right Column - Stats & Values */}
-          <div className="space-y-8">
+          {/* RIGHT: Compact values — 3 in one card */}
+          <div className="overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="border-b border-border bg-primary/[0.03] px-4 py-2.5">
+              <div className="flex items-center gap-2">
+                <span className="h-px w-6 bg-primary" />
+                <h4 className="text-[10px] font-bold uppercase tracking-[0.18em] text-muted-foreground">
+                  Our Core Principles
+                </h4>
+              </div>
+            </div>
 
-            {/* Core Values */}
-            <div className="space-y-4">
-              {coreValues.map((value, index) => {
+            <div className="divide-y divide-border">
+              {values.map((value, index) => {
                 const Icon = value.icon;
                 return (
-                  <div key={index} className="flex gap-3 p-4 bg-primary/10 dark:bg-gray-800 rounded-xl border border-primary/20 dark:border-gray-700">
-                    <div className="shrink-0">
-                      <div className="p-2 bg-primary/10 rounded-lg">
-                        <Icon className="h-5 w-5 text-primary" />
-                      </div>
+                  <div
+                    key={value.title}
+                    className="group relative flex gap-3 px-4 py-3.5 transition-colors hover:bg-primary/[0.02]"
+                  >
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary ring-1 ring-inset ring-primary/20 transition-all duration-300 group-hover:bg-primary group-hover:ring-primary">
+                      <Icon className="h-4 w-4 text-white transition-colors duration-300 bg-text-primary" />
                     </div>
-                    <div>
-                      <h3 className="font-semibold text-gray-900 dark:text-white mb-1">{value.title}</h3>
-                      <p className="text-xs text-gray-600 dark:text-gray-400 leading-relaxed">{value.text}</p>
+                    <div className="min-w-0">
+                      <div className="flex items-baseline gap-1.5">
+                        <h5 className="text-sm font-semibold text-foreground">
+                          {value.title}
+                        </h5>
+                        <span className="font-mono text-[9px] font-bold text-muted-foreground/60">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                      </div>
+                      <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
+                        {value.text}
+                      </p>
                     </div>
                   </div>
                 );
               })}
+            </div>
+
+            {/* Certifications row — merged into the same card */}
+            <div className="flex items-center gap-2 border-t border-border bg-primary/[0.04] px-4 py-2.5">
+              <ShieldCheck className="h-4 w-4 shrink-0 text-primary" />
+              <p className="text-[11px] font-medium text-muted-foreground">
+                <span className="font-semibold text-foreground">
+                  RTA-certified
+                </span>{" "}
+                · fully insured
+              </p>
             </div>
           </div>
         </div>
