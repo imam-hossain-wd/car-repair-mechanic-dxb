@@ -19,11 +19,11 @@ const HomePage = () => {
     <div>
       <HomeHero />
       {/* <TrustedBadges /> */}
+      <BatteryCarousel />
       <FeaturedServices />
       <AboutUs />
       <WhyChooseUs />
       <BrandsWeService />
-      <BatteryCarousel />
       <WorkGallery />
       <FAQ />
       <ClientReviews />

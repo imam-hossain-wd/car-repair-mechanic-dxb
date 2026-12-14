@@ -2,107 +2,154 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Card, CardContent } from "@/components/ui/card";
+import { CheckCircle2, Phone, ArrowUpRight, Car, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { brandsImages } from "@/utils/assets";
+import { SiteConfig } from "@/config/siteConfig";
+
+// ============================================
+// DATA — computed once at module scope
+// ============================================
+const TABS = [
+  { id: "american", label: "American", flag: "🇺🇸", brands: brandsImages.americanbrands || {} },
+  { id: "british", label: "British", flag: "🇬🇧", brands: brandsImages.britishbrands || {} },
+  { id: "japanese", label: "Japanese", flag: "🇯🇵", brands: brandsImages.japanesebrands || {} },
+  { id: "french", label: "French", flag: "🇫🇷", brands: brandsImages.frenchbrands || {} },
+  { id: "other", label: "Other", flag: "🌍", brands: brandsImages.otherbrands || {} },
+];
+
+const TOTAL_BRANDS = TABS.reduce(
+  (sum, tab) => sum + Object.keys(tab.brands).length,
+  0
+);
 
 export default function BrandsWeService() {
-    const [activeTab, setActiveTab] = useState("american");
-    const [searchQuery, setSearchQuery] = useState("");
+  const { phone = "+971500000000", city = "Dubai" } = SiteConfig || {};
+  const [activeTab, setActiveTab] = useState("american");
 
-    const tabs = [
-        { id: "american", label: "American Brands", brands: brandsImages.americanbrands },
-        { id: "british", label: "British Brands", brands: brandsImages.britishbrands },
-        { id: "japanese", label: "Japanese Brands", brands: brandsImages.japanesebrands },
-        { id: "french", label: "French Brands", brands: brandsImages.frenchbrands },
-        { id: "other", label: "Other Brands", brands: brandsImages.otherbrands },
-    ];
+  const activeTabData = TABS.find((tab) => tab.id === activeTab) || TABS[0];
+  const brands = Object.entries(activeTabData.brands).map(([name, logo]) => ({
+    name,
+    logo,
+    category: activeTabData.id,
+  }));
 
-    const allBrands = tabs.flatMap((tab) =>
-        Object.entries(tab.brands || {}).map(([name, logo]) => ({
-            name,
-            logo,
-            category: tab.id,
-        }))
-    );
-
-    const filteredBrands = searchQuery
-        ? allBrands.filter((brand) =>
-            brand.name.toLowerCase().includes(searchQuery.toLowerCase())
-        )
-        : Object.entries(
-            tabs.find((tab) => tab.id === activeTab)?.brands || {}
-        ).map(([name, logo]) => ({ name, logo }));
-
-    return (
-        <section className="py-8 sm:py-12 bg-linear-to-b from-gray-50 to-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                {/* Section Header */}
-                <div className="text-center mb-8">
-                    <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 tracking-tight mb-3">
-                        Car Makes We{" "}
-                        <span className="relative inline-block text-primary">
-                            Service & Repair
-                            <span className="absolute bottom-0 left-0 w-full h-1 bg-primary/20 rounded-full" />
-                        </span>{" "}
-                        in Dubai
-                    </h2>
-
-                    <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto">
-                        Certified mobile mechanics offering bumper-to-bumper maintenance and emergency repairs for all major vehicle brands across the UAE.
-                    </p>
-                </div>
-
-                {/* Pill-Style Tabs Navigation */}
-                <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
-                    {tabs.map((tab) => (
-                        <button
-                            key={tab.id}
-                            onClick={() => {
-                                setActiveTab(tab.id);
-                                setSearchQuery(""); // Clears search when switching tabs
-                            }}
-                            className={cn(
-                                "px-4 py-2 text-xs sm:text-sm font-medium rounded transition-all duration-200 cursor-pointer",
-                                activeTab === tab.id && !searchQuery
-                                    ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20"
-                                    : "bg-primary/10 text-foreground hover:bg-primary/20 hover:text-foreground"
-                            )}
-                        >
-                            {tab.label}
-                        </button>
-                    ))}
-                </div>
-
-                {/* Brands Grid */}
-                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-9 gap-3 container md:w-[80%] mx-auto">
-                    {filteredBrands.length > 0 ? (
-                        filteredBrands.map((brand, index) => (
-                            <Card
-                                key={index}
-                                className="group overflow-hidden rounded-lg border border-primary/20 w-26 h-26"
-                            >
-                                <CardContent className="flex flex-col gap-2 items-center justify-center aspect-square">
-                                    <div className="relative w-18 h-18 flex items-center justify-center">
-                                        <Image
-                                            src={brand.logo}
-                                            alt={`${brand.name} repair service dubai`}
-                                            fill
-                                            className="object-contain -mt-4"
-                                            sizes="(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 16vw"
-                                        />
-                                    </div>
-                                </CardContent>
-                            </Card>
-                        ))
-                    ) : (
-                        <div className="col-span-full text-center py-10">
-                            <p className="text-gray-500">No brands found matching your search.</p>
-                        </div>
-                    )}
-                </div>
+  return (
+    <section className="relative overflow-hidden bg-background py-8">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* ==========================================
+            HEADER — single line + inline CTA
+        ========================================== */}
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div>
+              <h2 className="font-heading text-3xl font-bold leading-tight tracking-tight text-foreground ">
+                Car brands we serve in{" "}
+                <span className="text-primary">{city}</span>
+              </h2>
+              <p className=" text-xs md:text-sm text-muted-foreground">
+                {TOTAL_BRANDS}+ manufacturers · 24/7 mobile service
+              </p>
             </div>
-        </section>
-    );
+          </div>
+        </div>
+
+        {/* ==========================================
+            MASTER-DETAIL — rail + panel
+        ========================================== */}
+        <div className="grid gap-4 lg:grid-cols-[200px_1fr] lg:gap-6">
+          {/* ---------- Rail ---------- */}
+          <aside className="lg:sticky lg:top-4 lg:self-start">
+            <div
+              className="flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:gap-0.5 lg:overflow-visible lg:pb-0"
+              role="tablist"
+              aria-label="Car brand categories"
+            >
+              {TABS.map((tab) => {
+                const isActive = activeTab === tab.id;
+                const count = Object.keys(tab.brands).length;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    role="tab"
+                    aria-selected={isActive}
+                    className={cn(
+                      "group flex shrink-0 items-center gap-2 rounded-lg px-2.5 py-2 text-left transition-all duration-200 lg:w-full",
+                      isActive
+                        ? "bg-primary text-primary-foreground shadow-sm shadow-primary/25"
+                        : "text-foreground hover:bg-muted/60"
+                    )}
+                  >
+                    <span className="text-sm leading-none">{tab.flag}</span>
+                    <span className="flex-1 text-xs font-semibold">{tab.label}</span>
+                    <span
+                      className={cn(
+                        "rounded-full px-1.5 py-0.5 font-mono text-[9px] font-bold",
+                        isActive
+                          ? "bg-primary-foreground/20 text-primary-foreground"
+                          : "bg-muted text-muted-foreground"
+                      )}
+                    >
+                      {count}
+                    </span>
+                    {isActive && (
+                      <ChevronRight className="h-3 w-3 opacity-60" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {/* ---------- Panel ---------- */}
+          <div className="min-w-0 overflow-hidden rounded-xl">
+
+            {/* Brand grid — all uniform, compact */}
+            <div key={activeTab} className="animate-fade-in p-3.5">
+              {brands.length > 0 ? (
+                <div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6">
+                  {brands.map((brand) => (
+                    <BrandTile
+                      key={`${brand.category}-${brand.name}`}
+                      brand={brand}
+                    />
+                  ))}
+                </div>
+              ) : (
+                <div className="py-8 text-center">
+                  <p className="text-xs text-muted-foreground">
+                    No brands in this category yet.
+                  </p>
+                </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
 }
 
+// ============================================
+// Brand Tile — compact uniform
+// ============================================
+function BrandTile({ brand }) {
+  return (
+    <div className="group relative flex flex-col items-center gap-1.5 rounded-lg border border-border bg-background p-2.5 transition-all duration-300 hover:-translate-y-0.5 hover:border-primary/40 hover:bg-primary/[0.03]">
+      <div className="relative flex h-12 w-full items-center justify-center">
+        <Image
+          src={brand.logo}
+          alt={`${brand.name} repair service Dubai`}
+          fill
+          quality={75}
+          sizes="(max-width: 640px) 25vw, 12vw"
+          className="object-contain p-0.5 transition-transform duration-300 group-hover:scale-105"
+        />
+      </div>
+      <span className="line-clamp-1 text-center text-[9px] font-semibold uppercase tracking-wider text-muted-foreground transition-colors group-hover:text-primary">
+        {brand.name}
+      </span>
+    </div>
+  );
+}
