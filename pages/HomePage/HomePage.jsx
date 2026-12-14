@@ -1,4 +1,5 @@
 import { AboutUs } from "@/components/view/AboutUs/AboutUs";
+import { BatteryCarousel } from "@/components/view/BatteryCarousel/BatteryCarousel";
 import BrandsWeService from "@/components/view/BrandsWeService/BrandsWeService";
 
 import { ClientReviews } from "@/components/view/ClientReviews/ClientReviews";
@@ -22,6 +23,7 @@ const HomePage = () => {
       <AboutUs />
       <WhyChooseUs />
       <BrandsWeService />
+      <BatteryCarousel />
       <WorkGallery />
       <FAQ />
       <ClientReviews />
