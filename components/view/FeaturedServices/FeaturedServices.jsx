@@ -49,81 +49,11 @@ export function FeaturedServices() {
           </div>
         )}
 
-        {/* <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          {featuredServices.map((service) => {
-            const Icon = serviceIcons[service.slug] || Wrench;
-            return (
-              <div
-                key={service.id}
-                className="group relative bg-white dark:bg-gray-800 rounded-2xl overflow-hidden border border-primary/50 transition-all duration-300 hover:shadow-xl"
-              >
-                <div className="absolute top-4 right-4 z-10">
-                  <div className="bg-primary text-white text-xs font-bold px-3 py-1 rounded-full">
-                    Featured
-                  </div>
-                </div>
-                {service.emergency && (
-                  <div className="absolute top-4 left-4 z-10">
-                    <div className="bg-red-500 text-white text-xs font-bold px-3 py-1 rounded-full flex items-center gap-1">
-                      <Phone className="h-3 w-3" />
-                      24/7 Emergency
-                    </div>
-                  </div>
-                )}
-
-                <div className="p-6">
-                  <div className="mb-4">
-                    <div className="inline-flex p-3 bg-primary/10 rounded-xl group-hover:bg-primary/20 transition-all duration-300">
-                      <Icon className="h-8 w-8 text-primary" />
-                    </div>
-                  </div>
-
-                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-primary transition-colors">
-                    {service.name}
-                  </h3>
-                  <p className="text-gray-600 dark:text-gray-300 text-sm mb-4 line-clamp-2">
-                    {service.shortDescription}
-                  </p>
-
-                  
-                  <div className="space-y-2 mb-4">
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500 dark:text-gray-400">Duration</span>
-                      <span className="font-medium text-gray-900 dark:text-white">
-                        {service.duration}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500 dark:text-gray-400">Price</span>
-                      <span className="font-bold text-primary">
-                        {service.price}
-                      </span>
-                    </div>
-                    <div className="flex items-center justify-between text-sm">
-                      <span className="text-gray-500 dark:text-gray-400">Warranty</span>
-                      <span className="font-medium text-gray-900 dark:text-white">
-                        {service.warranty}
-                      </span>
-                    </div>
-                  </div>
-                  <Link
-                    href={`/dubai/services/${service.slug}`}
-                    className="inline-flex items-center justify-between w-full px-4 py-2.5 bg-primary text-white rounded-lg transition-all duration-300 group/link"
-                  >
-                    <span className="text-sm font-medium">Learn More</span>
-                    <ChevronRight className="h-4 w-4 group-hover/link:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
-            );
-          })}
-        </div> */}
-
         <div className="text-center mt-8">
           <div className="inline-flex flex-col sm:flex-row gap-3">
             <Link
               href="services"
-              className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-primary  text-white font-semibold rounded-lg"
+              className="inline-flex items-center justify-center gap-2 px-6 py-2 bg-primary text-sm text-white font-semibold rounded"
             >
               <Eye className="h-4 w-4" />
               View All Services

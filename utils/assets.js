@@ -158,6 +158,7 @@ import zeetex from '../assets/battery/Zeetex-battery-e1756359715796.png';
 
 
 
+
 export const brandsImages = {
     americanbrands: {
         cadillac,

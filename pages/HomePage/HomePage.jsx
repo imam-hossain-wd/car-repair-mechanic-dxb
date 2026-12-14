@@ -8,6 +8,7 @@ import { FeaturedServices } from "@/components/view/FeaturedServices/FeaturedSer
 import { HomeHero } from "@/components/view/Hero/HomeHero";
 // import { TrustedBadges } from "@/components/view/Hero/TrustedBadges";
 import { Maps } from "@/components/view/Maps/Maps";
+import { MobileMechanicDubai } from "@/components/view/MobileMechanicDubai/MobileMechanicDubai";
 import { StillHasQuestionSection } from "@/components/view/StillHasQuestionSection/StillHasQuestionSection";
 import { WhyChooseUs } from "@/components/view/WhyChooseUs/WhyChooseUs";
 import { WorkGallery } from "@/components/view/WorkGallery/WorkGallery";
@@ -23,6 +24,7 @@ const HomePage = () => {
       <FeaturedServices />
       <AboutUs />
       <WhyChooseUs />
+      <MobileMechanicDubai />
       <BrandsWeService />
       <WorkGallery />
       <FAQ />

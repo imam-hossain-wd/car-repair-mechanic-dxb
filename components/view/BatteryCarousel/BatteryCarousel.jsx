@@ -73,12 +73,12 @@ export function BatteryCarousel() {
             HEADER — editorial
         ========================================== */}
         <div className="mx-auto mb-8 max-w-3xl text-center">
-          <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+          {/* <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
             <Battery className="h-3 w-3 text-primary" />
             <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
               Genuine Batteries
             </span>
-          </div>
+          </div> */}
 
           <h2 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[46px]">
             100% Genuine Car Batteries,

@@ -15,7 +15,7 @@ import {
 } from "lucide-react";
 import { SiteConfig } from "@/config/siteConfig";
 
-export function AboutUs() {
+export function  AboutUs() {
   const {
     brandName = "Car Repair Mechanic Dubai",
     description,
@@ -104,12 +104,12 @@ export function AboutUs() {
         <div className="grid items-end gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-12">
           {/* Header (left) */}
           <div>
-            <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+            {/* <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
                 About {brandName}
               </span>
-            </div>
+            </div> */}
 
             <h2 className="font-heading text-3xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-4xl lg:text-[42px]">
               Dubai&apos;s Most Trusted{" "}

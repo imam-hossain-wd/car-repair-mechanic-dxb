@@ -113,15 +113,15 @@ export function WhyChooseUs() {
         <div className="mb-8 grid items-center gap-6 lg:mb-10 lg:grid-cols-[1.3fr_1.1fr_auto]">
           {/* Left: Title + eyebrow */}
           <div>
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
+            {/* <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-3 py-1">
               <span className="h-1.5 w-1.5 rounded-full bg-primary" />
               <span className="text-[10px] font-semibold uppercase tracking-[0.18em] text-primary">
                 Why Choose Us
               </span>
-            </div>
+            </div> */}
             <h2 className="font-heading text-2xl font-bold leading-[1.1] tracking-tight text-foreground sm:text-3xl lg:text-4xl">
               Dubai&apos;s{" "}
-              <span className="bg-gradient-to-r from-primary to-primary/60 bg-clip-text text-transparent">
+              <span className="text-primary">
                 Fastest Mobile Mechanics
               </span>
             </h2>
@@ -239,30 +239,6 @@ export function WhyChooseUs() {
                   </li>
                 ))}
               </ul>
-            </div>
-
-            {/* Right: Micro-CTA card */}
-            <div className="rounded-xl border border-primary/20 bg-primary/[0.04] p-5 lg:min-w-[200px] lg:text-center">
-              <div className="flex items-center gap-2 lg:flex-col">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                  <Phone className="h-4 w-4" />
-                </span>
-                <div className="lg:mt-2">
-                  <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground">
-                    Available 24/7
-                  </p>
-                  <p className="mt-0.5 font-heading text-base font-bold tracking-tight text-foreground">
-                    {SiteConfig?.displayNumber}
-                  </p>
-                </div>
-              </div>
-              <a
-                href={`tel:${phone.replace(/\s/g, "")}`}
-                className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg bg-primary px-3 py-2 text-xs font-semibold text-primary-foreground transition-all hover:-translate-y-0.5 hover:shadow-lg hover:shadow-primary/30"
-              >
-                Call Now
-                <ArrowUpRight className="h-3 w-3" />
-              </a>
             </div>
           </div>
         </div>
